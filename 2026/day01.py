@@ -21,8 +21,8 @@ def part_a(input) -> None:
 
 
 
-timer(part_a, "test")(inputs['test'])
-timer(part_a, "input")(inputs['input'])
+timer(part_a, "test")(inputs['test1'])
+timer(part_a, "input")(inputs['input1'])
 
 
 def part_b(input) -> None:
@@ -38,5 +38,5 @@ def part_b(input) -> None:
 
 
 
-timer(part_b, "test")(inputs['test'])
-timer(part_b, "input")(inputs['input'])
+timer(part_b, "test")(inputs['test1'])
+timer(part_b, "input")(inputs['input1'])
