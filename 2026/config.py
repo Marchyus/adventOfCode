@@ -1,7 +1,7 @@
 import os, time
 import re
 from pathlib import Path
-
+import json
 
 def get_inputs(file_path: str) -> dict:
     #current_file_name = __file__.replace("\\", "/").split("/")[-1]
@@ -32,6 +32,8 @@ def get_inputs(file_path: str) -> dict:
         result[key] = path.read_text().splitlines()
 
     return result
+
+
 
 
 def timer(func: function, input_type: str | None = None) -> function:
