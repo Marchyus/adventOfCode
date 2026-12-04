@@ -7,19 +7,19 @@ inputs = get_inputs(__file__)
 
 def find_all_the_squares(tree_one_position: tuple[int, int], forest: list[str]) -> int:
 
-    this_line = forest[tree_one_position[0]]
-    starting_tree_index = tree_one_position[1]
-    next_tree_index = starting_tree_index
+    t1_row, t1_col = tree_one_position
 
-    squares_from_this_tree: int = 0
+    this_line = forest[t1_row]
+    next_tree_index = t1_col
+
+    squares: int = 0
 
     while next_tree_index < len(this_line)-1:
         next_tree_index += 1
         if this_line[next_tree_index] == "#":
-            second_tree_index = (tree_one_position[0], next_tree_index)
-            #print("second at", second_tree_index)
-            squares_from_this_tree += 1 if does_square_exist(tree_one_position, second_tree_index, forest) else 0
-    return squares_from_this_tree
+            three_two_position = (t1_row, next_tree_index)
+            squares += 1 if does_square_exist(tree_one_position, three_two_position, forest) else 0
+    return squares
 
 
 def does_square_exist(tree_one_position: tuple[int, int], tree_two_position: tuple[int, int], forest: list[str]):
@@ -34,7 +34,7 @@ def does_square_exist(tree_one_position: tuple[int, int], tree_two_position: tup
 #######################
 #        Part A       #
 #######################
-def part_a(forest: list) -> None:
+def part_a(forest: list) -> int:
     
     square_count: int = 0
 
@@ -53,6 +53,7 @@ def part_a(forest: list) -> None:
 
 
     print(f"{square_count} squares")
+    return square_count
     
 
 
@@ -113,7 +114,7 @@ def find_all_rotated_squares(tree_one_position: tuple[int, int], forest: list[st
 #######################
 #        Part B       #
 #######################
-def part_b(forest: list) -> None:
+def part_b(forest: list) -> int:
     #print(forest)
 
 
@@ -131,6 +132,7 @@ def part_b(forest: list) -> None:
 
 
     print(f"{square_count} squares")
+    return square_count
 
 timer(part_b, "test")(inputs['test2'])
 timer(part_b, "input")(inputs['input1'])

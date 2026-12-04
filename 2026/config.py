@@ -34,15 +34,20 @@ def get_inputs(file_path: str) -> dict:
     return result
 
 
+def save_results():
+    pass
 
 
 def timer(func: function, input_type: str | None = None) -> function:
     def time_wrap(*args, **kwargs):
-        print(f"{func.__name__}({input_type if input_type else ''}): ", end= " ")
+        func_name = func.__name__
+        input_cat = f"{input_type if input_type else ''}"
+
         start = time.time()
-        func(*args, **kwargs)
+        result = func(*args, **kwargs)
         diff = time.time() - start
-        print(f"executed in {diff:4f}s \n --- ")
+        print(f"{func_name}({input_cat}): {result}", end= " ")
+        print(f"[executed in {diff:4f}s] \n --- ")
     return time_wrap
 
 
