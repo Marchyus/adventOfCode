@@ -2,6 +2,7 @@ import os, time
 import re
 from pathlib import Path
 import json
+from collections.abc import Callable
 
 def get_inputs(file_path: str) -> dict:
     #current_file_name = __file__.replace("\\", "/").split("/")[-1]
@@ -38,7 +39,7 @@ def save_results():
     pass
 
 
-def timer(func: function, input_type: str | None = None) -> function:
+def timer(func: Callable, input_type: str | None = None) -> Callable:
     def time_wrap(*args, **kwargs):
         func_name = func.__name__
         input_cat = f"{input_type if input_type else ''}"
