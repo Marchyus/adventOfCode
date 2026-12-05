@@ -23,8 +23,8 @@ def part_a(input) -> None:
 
 
 
-timer(func=part_a, is_test=True)(inputs['test1'])
-timer(func=part_a)(inputs['input1'])
+timer(func=part_a, is_test=True)(inputs['a_test'])
+timer(func=part_a)(inputs['a'])
 
 
 def part_b(input) -> None:
@@ -42,5 +42,5 @@ def part_b(input) -> None:
 
 
 
-timer(part_b, is_test=True)(inputs['test1'])
-timer(part_b)(inputs['input1'])
+timer(part_b, is_test=True)(inputs['a_test'])
+timer(part_b)(inputs['a'])

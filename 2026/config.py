@@ -19,10 +19,10 @@ def get_inputs(file_path: str) -> dict:
     base_dir.mkdir(parents=True, exist_ok=True)
 
     files = {
-        'input1': 'a.txt',
-        'test1': 'a_test.txt',
-        'input2': 'b.txt',
-        'test2': 'b_test.txt',
+        'a': 'a.txt',
+        'a_test': 'a_test.txt',
+        'b': 'b.txt',
+        'b_test': 'b_test.txt',
     }
 
     result = {'success': True}

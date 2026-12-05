@@ -49,8 +49,8 @@ def part_a(input: list) -> None:
 
 
 ## Part A execution ##
-timer(func=part_a, is_test=True)(inputs['test1'])
-timer(func=part_a)(inputs['input1'])
+timer(func=part_a, is_test=True)(inputs['a_test'])
+timer(func=part_a)(inputs['a'])
 
 
 
@@ -75,6 +75,6 @@ def part_b(input: list) -> None:
     return length
 
 ## Part B execution ##
-timer(func=part_b, is_test=True)(inputs['test2'])
-timer(func=part_b)(inputs['input1'])
+timer(func=part_b, is_test=True)(inputs['b_test'])
+timer(func=part_b)(inputs['a'])
 

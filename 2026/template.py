@@ -10,13 +10,13 @@ inputs = get_inputs(__file__)
 #######################
 def part_a(input: list) -> None:
     
-    print(input)
+    pass
         
 
 
 ## Part A execution ##
-timer(part_a, "test")(inputs['test1'])
-#timer(part_a, "input")(inputs['input1'])
+timer(func=part_a, is_test=True)(inputs['a_test'])
+timer(func=part_a)(inputs['a'])
 
 
 
@@ -25,10 +25,10 @@ timer(part_a, "test")(inputs['test1'])
 #######################
 def part_b(input: list) -> None:
     
-    print(input)
+    pass
 
 
 
 ## Part B execution ##
-#timer(part_b, "test")(inputs['test2'])
-#timer(part_b, "input")(inputs['input2'])
+timer(func=part_b, is_test=True)(inputs['b_test'])
+timer(func=part_b)(inputs['b'])
