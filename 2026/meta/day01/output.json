@@ -1,6 +1,22 @@
 {
-    "part_a_test": 186276,
-    "part_a": 84238448,
-    "part_b_test": 193050,
-    "part_b": 388672872
+    "part_a": {
+        "test": {
+            "result": 186276,
+            "time": "0.024 ms"
+        },
+        "puzzle": {
+            "result": 84238448,
+            "time": "0.293 ms"
+        }
+    },
+    "part_b": {
+        "test": {
+            "result": 193050,
+            "time": "0.01 ms"
+        },
+        "puzzle": {
+            "result": 388672872,
+            "time": "0.248 ms"
+        }
+    }
 }

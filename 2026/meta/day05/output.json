@@ -1,6 +1,22 @@
 {
-    "part_a_test": 4268,
-    "part_a": 22118,
-    "part_b_test": 35332647,
-    "part_b": 43595896
+    "part_a": {
+        "test": {
+            "result": 4268,
+            "time": "0.63 ms"
+        },
+        "puzzle": {
+            "result": 22118,
+            "time": "1.956 ms"
+        }
+    },
+    "part_b": {
+        "test": {
+            "result": 35332647,
+            "time": "64.923 ms"
+        },
+        "puzzle": {
+            "result": 43595896,
+            "time": "108.097 ms"
+        }
+    }
 }

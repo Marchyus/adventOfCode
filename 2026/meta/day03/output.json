@@ -1,6 +1,22 @@
 {
-    "part_a_test": 5,
-    "part_a": 267,
-    "part_b_test": 1,
-    "part_b": 893
+    "part_a": {
+        "test": {
+            "result": 5,
+            "time": "0.025 ms"
+        },
+        "puzzle": {
+            "result": 267,
+            "time": "10.068 ms"
+        }
+    },
+    "part_b": {
+        "test": {
+            "result": 1,
+            "time": "0.019 ms"
+        },
+        "puzzle": {
+            "result": 893,
+            "time": "723.322 ms"
+        }
+    }
 }

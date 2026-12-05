@@ -39,12 +39,12 @@ def save_results(
         file_name: str, 
         function_name: str,
         is_test: bool, 
-        result: str
+        result: str,
+        time: float
         ) -> None:
     # Gety day1
     
     # Make file exists
-    print("FILENAME: ", file_name)
     base_dir = Path(__file__).resolve().parent / "meta" / file_name
     path = base_dir / "output.json"
     path.touch(exist_ok=True)
@@ -55,7 +55,9 @@ def save_results(
     else:
         data = json.loads(path.read_text())
 
-    data[f"{function_name}{'_test' if is_test else ''}"] = result
+    #data[f"{function_name}{'_test' if is_test else ''}"] = result
+
+    data.setdefault(function_name, {})["test" if is_test else "puzzle"] = {"result": result, "time": f"{time} ms"}
 
     path.write_text(json.dumps(data, indent=4))
 
@@ -79,7 +81,8 @@ def timer(func: Callable, is_test: bool = False) -> Callable:
             file_name = Path(func.__code__.co_filename).stem,
             function_name = func_name,
             is_test = is_test,
-            result = result
+            result = result,
+            time = round(diff * 1000, 3)
         )
 
 
