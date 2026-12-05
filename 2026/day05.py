@@ -108,8 +108,8 @@ def part_a(input: list) -> None:
 
 
 ## Part A execution ##
-#timer(part_a, "test")(inputs['test1'])
-#timer(part_a, "input")(inputs['input1'])
+timer(func=part_a, is_test=True)(inputs['test1'])
+timer(func=part_a)(inputs['input1'])
 
 
 
@@ -140,14 +140,15 @@ def part_b(input: list) -> None:
         i += 1
 
 
-    print("to_check", to_check)
-    print("distinct_results", distinct_results)
+    #print("to_check", to_check)
+    #print("distinct_results", distinct_results)
     print(f"All combos adds up to: {sum(distinct_results)}")
+    return sum(distinct_results)
 
 
 
 
 
 ## Part B execution ##
-timer(part_b, "test")(inputs['test1'])
-timer(part_b, "input")(inputs['input1'])
+timer(func=part_b, is_test=True)(inputs['test1'])
+timer(func=part_b)(inputs['input1'])

@@ -44,12 +44,14 @@ def part_a(input: list) -> None:
             total_instructions += len(barcode)
 
     print(f"Total instructions: {total_instructions}")
+    return total_instructions
         
 
 
 ## Part A execution ##
-timer(part_a, "test")(inputs['test1'])
-timer(part_a, "input")(inputs['input1'])
+timer(func=part_a, is_test=True)(inputs['test1'])
+timer(func=part_a)(inputs['input1'])
+
 
 
 
@@ -70,7 +72,9 @@ def part_b(input: list) -> None:
         length += len(barcode)
 
     print(f"Total instructions: {length}")
+    return length
 
 ## Part B execution ##
-timer(part_b, "test")(inputs['test2'])
-timer(part_b, "input")(inputs['input1'])
+timer(func=part_b, is_test=True)(inputs['test2'])
+timer(func=part_b)(inputs['input1'])
+

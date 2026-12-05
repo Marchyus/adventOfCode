@@ -49,11 +49,12 @@ def part_a(input: list) -> None:
         current_waypoint = next_waypoint
     
     print(total)
+    return total
         
 
 
-timer(part_a, "test")(inputs['test1'])
-timer(part_a, "input")(inputs['input1'])
+timer(func=part_a, is_test=True)(inputs['test1'])
+timer(func=part_a)(inputs['input1'])
 
 
 
@@ -79,26 +80,15 @@ def part_b(input: list) -> None:
 
         directions[next_waypoint] -= 1
 
-        if directions[current_waypoint] < 1:
-            del directions[current_waypoint]
+        if directions[next_waypoint] < 1:
+            del directions[next_waypoint]
         current_waypoint = next_waypoint
 
-
-
-
-
-
-
     print(total)
+    return total
 
 
 
 
-
-
-
-
-
-
-timer(part_b, "test")(inputs['test2'])
-timer(part_b, "input")(inputs['input1'])
+timer(func=part_b, is_test=True)(inputs['test2'])
+timer(func=part_b)(inputs['input1'])

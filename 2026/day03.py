@@ -57,8 +57,9 @@ def part_a(forest: list) -> int:
     
 
 
-timer(part_a, "test")(inputs['test1'])
-timer(part_a, "input")(inputs['input1'])
+timer(func=part_a, is_test=True)(inputs['test1'])
+timer(func=part_a)(inputs['input1'])
+
 
 
 #                        .#...   0,1    delta_v: 1, delta_h: 3
@@ -134,5 +135,6 @@ def part_b(forest: list) -> int:
     print(f"{square_count} squares")
     return square_count
 
-timer(part_b, "test")(inputs['test2'])
-timer(part_b, "input")(inputs['input1'])
+timer(func=part_b, is_test=True)(inputs['test2'])
+timer(func=part_b)(inputs['input1'])
+

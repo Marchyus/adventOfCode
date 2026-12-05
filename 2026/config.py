@@ -15,7 +15,7 @@ def get_inputs(file_path: str) -> dict:
     
     # check if files exist, if not - create
     #base_dir = os.path.dirname(os.path.abspath(__file__))
-    base_dir = Path(__file__).resolve().parent / "inputs" / f"day{current_day}"
+    base_dir = Path(__file__).resolve().parent / "meta" / f"day{current_day}"
     base_dir.mkdir(parents=True, exist_ok=True)
 
     files = {
@@ -35,19 +35,55 @@ def get_inputs(file_path: str) -> dict:
     return result
 
 
-def save_results():
-    pass
+def save_results(
+        file_name: str, 
+        function_name: str,
+        is_test: bool, 
+        result: str
+        ) -> None:
+    # Gety day1
+    
+    # Make file exists
+    print("FILENAME: ", file_name)
+    base_dir = Path(__file__).resolve().parent / "meta" / file_name
+    path = base_dir / "output.json"
+    path.touch(exist_ok=True)
+
+    # Get existing data
+    if path.stat().st_size == 0:
+        data = {}
+    else:
+        data = json.loads(path.read_text())
+
+    data[f"{function_name}{'_test' if is_test else ''}"] = result
+
+    path.write_text(json.dumps(data, indent=4))
+
+    
+    
 
 
-def timer(func: Callable, input_type: str | None = None) -> Callable:
+
+def timer(func: Callable, is_test: bool = False) -> Callable:
     def time_wrap(*args, **kwargs):
         func_name = func.__name__
-        input_cat = f"{input_type if input_type else ''}"
+        input_type = "test" if is_test else "puzzle"
+        
 
-        start = time.time()
+        
+        start = time.perf_counter()
         result = func(*args, **kwargs)
-        diff = time.time() - start
-        print(f"{func_name}({input_cat}): {result}", end= " ")
+        diff = time.perf_counter() - start
+
+        save_results(
+            file_name = Path(func.__code__.co_filename).stem,
+            function_name = func_name,
+            is_test = is_test,
+            result = result
+        )
+
+
+        print(f"{func_name}({input_type}): {result}", end= " ")
         print(f"[executed in {diff:4f}s] \n --- ")
     return time_wrap
 
