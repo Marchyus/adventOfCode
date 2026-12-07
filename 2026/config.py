@@ -86,8 +86,7 @@ def timer(func: Callable, is_test: bool = False) -> Callable:
         )
 
 
-        print(f"{func_name}({input_type}): {result}", end= " ")
-        print(f"[executed in {diff:4f}s] \n --- ")
+        print(f"{func_name}({input_type}): {result}")
     return time_wrap
 
 
