@@ -5,14 +5,14 @@
                 10185,
                 13797
             ],
-            "time": "0.07 ms"
+            "time": "0.17 ms"
         },
         "puzzle": {
             "result": [
                 11800,
                 11207
             ],
-            "time": "1.416 ms"
+            "time": "1.954 ms"
         }
     },
     "part_b": {
@@ -21,8 +21,11 @@
             "time": "0.425 ms"
         },
         "puzzle": {
-            "result": null,
-            "time": "11.224 ms"
+            "result": [
+                11310,
+                17924
+            ],
+            "time": "1093.721 ms"
         }
     }
 }

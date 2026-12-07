@@ -1,6 +1,7 @@
 
 from math import sqrt
 from collections import defaultdict
+import numpy as np
 
 from config import get_inputs, timer
 
@@ -112,8 +113,8 @@ def part_a(raw_coordinates):
 
 
 ## Part A execution ##
-#timer(func=part_a, is_test=True)(inputs['a_test'])
-#timer(func=part_a)(inputs['a'])
+timer(func=part_a, is_test=True)(inputs['a_test'])
+timer(func=part_a)(inputs['a'])
 
 
 
@@ -201,35 +202,94 @@ def part_b(raw_coordinates: list) -> None:
             if rule[0] == "exact":
                 known[point] = (rule[1], rule[2])
 
-    while "X" not in known:
-        before_length = len(known)
+    # while "X" not in known:
+    #     before_length = len(known)
 
-        for point, rules in showel_map.all_points.items():
-            for rule in rules:
-                if rule[0] == "relative":
-                    if rule[3] in known:
-                        known[point] = (known[rule[3]][0] + rule[1], known[rule[3]][1] + rule[2])
-                        print(point, ":", known[point])
-                    elif point in known:
-                        known[rule[3]] = (known[point][0] - rule[1], known[point][1] - rule[2])
+    #     for point, rules in showel_map.all_points.items():
+    #         for rule in rules:
+    #             if rule[0] == "relative":
+    #                 if rule[3] in known:
+    #                     known[point] = (known[rule[3]][0] + rule[1], known[rule[3]][1] + rule[2])
+    #                     print(point, ":", known[point])
+    #                 elif point in known:
+    #                     known[rule[3]] = (known[point][0] - rule[1], known[point][1] - rule[2])
 
-                if rule[0] == "between":
-                    if rule[1] in known and rule[2] in known:
-                        known[point] = ((known[rule[2]][0] + known[rule[1]][0]) // 2 , (known[rule[2]][1] + known[rule[1]][1]) // 2 )
-                    if point in known and rule[1] in known:
-                        known[rule[2]] = (known[point][0] * 2 - known[rule[1]][0], known[point][1] * 2 - known[rule[1]][1])
-                    if point in known and rule[2] in known:
-                        known[rule[1]] = (known[point][0] * 2 - known[rule[2]][0], known[point][1] * 2 - known[rule[2]][1])
+    #             if rule[0] == "between":
+    #                 if rule[1] in known and rule[2] in known:
+    #                     known[point] = ((known[rule[2]][0] + known[rule[1]][0]) // 2 , (known[rule[2]][1] + known[rule[1]][1]) // 2 )
+    #                 if point in known and rule[1] in known:
+    #                     known[rule[2]] = (known[point][0] * 2 - known[rule[1]][0], known[point][1] * 2 - known[rule[1]][1])
+    #                 if point in known and rule[2] in known:
+    #                     known[rule[1]] = (known[point][0] * 2 - known[rule[2]][0], known[point][1] * 2 - known[rule[2]][1])
 
-        after_length = len(known)
+    #     after_length = len(known)
 
-        if after_length == before_length:
-            print(f"goddamit. Stuck at length: {after_length}")
-            print(f"if in knwon? HF: {'HG' in known}")
-            print(f"if in knwon? WQGKGN: {'WQGKGN' in known}")
-            break
-            
+    #     if after_length == before_length:
+    #         print(f"goddamit. Stuck at length: {after_length}")
+    #         print(f"if in knwon? HF: {'HF' in known}")
+    #         print(f"if in knwon? WQGKGN: {'WQGKGN' in known}")
+    #         break
+    
 
+    # NOTE: Below full on LLM guidance from here. Never ever touched numpy and I'm parched
+
+    names_set = set()
+    for point, rules in showel_map.all_points.items():
+        names_set.add(point)
+        for rule in rules:
+            if rule[0] == "relative":
+                names_set.add(rule[3])
+            elif rule[0] == "between":
+                names_set.add(rule[1])
+                names_set.add(rule[2])
+
+    names = list(names_set)
+    idx = {name: i for i, name in enumerate(names)}
+    print(idx)
+
+    # 2. Build the equation table (A) and right-hand sides (bx, by)
+    A = []
+    bx = []
+    by = []
+
+    for point, rules in showel_map.all_points.items():
+        for rule in rules:
+            row = [0] * len(names)
+
+            if rule[0] == "exact":
+                # 1 * point = x (and y)
+                row[idx[point]] = 1
+                bx.append(rule[1])
+                by.append(rule[2])
+
+            elif rule[0] == "relative":
+                # 1 * point - 1 * ref = dx (and dy)
+                dx, dy, ref = rule[1], rule[2], rule[3]
+                row[idx[point]] = 1
+                row[idx[ref]] = -1
+                bx.append(dx)
+                by.append(dy)
+
+            elif rule[0] == "between":
+                # 2 * point - 1 * p1 - 1 * p2 = 0
+                p1, p2 = rule[1], rule[2]
+                row[idx[point]] = 2
+                row[idx[p1]] = -1
+                row[idx[p2]] = -1
+                bx.append(0)
+                by.append(0)
+
+            A.append(row)
+
+    # 3. Solve for all x and y coordinates at once
+    x_coords = np.linalg.lstsq(A, bx, rcond=None)[0]
+    y_coords = np.linalg.lstsq(A, by, rcond=None)[0]
+
+    # 4. Pull out "X" and round off tiny floating-point noise
+    x_val = round(x_coords[idx["X"]])
+    y_val = round(y_coords[idx["X"]])
+    print(f"X is at: {x_val},{y_val}")
+    return (x_val, y_val)
 
 
 
