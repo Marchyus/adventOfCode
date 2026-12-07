@@ -2,11 +2,11 @@
     "part_a": {
         "test": {
             "result": 6,
-            "time": "0.062 ms"
+            "time": "0.064 ms"
         },
         "puzzle": {
             "result": 1315,
-            "time": "458.348 ms"
+            "time": "479.01 ms"
         }
     },
     "part_b": {
@@ -19,7 +19,7 @@
                 33,
                 51
             ],
-            "time": "5.28 ms"
+            "time": "5.626 ms"
         }
     }
 }

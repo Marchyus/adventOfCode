@@ -1,7 +1,18 @@
+
+from math import sqrt
+from collections import defaultdict
+
+from config import get_inputs, timer
+
 from pathlib import Path
 from dataclasses import dataclass, field
 
-raw_coordinates = Path("d07-input.txt").read_text().strip().splitlines()
+
+# Get input data
+inputs = get_inputs(__file__)
+
+
+
 
 #print("coordinates: ",raw_coordinates)
                     # A is at 10606,13707
@@ -89,74 +100,142 @@ def part_a(raw_coordinates):
 
 
 
-
-    #print(get_coordinates("SHOVEL"))
+    result = get_coordinates("SHOVEL")
+    print(result)
+    return result
     #NOTE: lucked out here, apparently real map has duplicates, like:
-    # HFFK is between GDDBH and JK
-    # HFFK is between HF and JK
-    # and my mapping leaves only last record
-
-
-#part_a(raw_coordinates)
+    #    HFFK is between GDDBH and JK
+    #    HFFK is between HF and JK
+    # and my mapping left only last record
 
 
 
 
+## Part A execution ##
+#timer(func=part_a, is_test=True)(inputs['a_test'])
+#timer(func=part_a)(inputs['a'])
+
+
+
+#######################
+#        Part B       #
+#######################
+def part_b(raw_coordinates: list) -> None:
+
+    
+    @dataclass
+    class ShowelMapWithMultipleMappings():
+        raw_coordinates: list
+        _point_to_text: dict[str, list[str]] = field(default_factory=dict)
+        all_points: dict[str, list[tuple]] = field(default_factory=dict)
+
+        def __post_init__(self):
+            self.__raw_to_semi()
+            self.__build_all_points()
+
+        def __raw_to_semi(self):
+            for single_direction in self.raw_coordinates:
+                point, direction = single_direction.split("is")
+                print("POINT", point)
+                print("DIR", direction)
+
+                self._point_to_text.setdefault(point.strip(), []).append(direction.strip())
+            print("All cords", self._point_to_text)
+
+
+        def get_point(self, point) -> tuple:
+
+                directions = self._point_to_text[point]
+                parsed_directions = []
+
+                for direction in directions:                
+    
+                    if "at" in direction: # at 10606,13707
+                        result = ("exact",) + tuple(map(int, direction.removeprefix("at ").split(",")))
+                        parsed_directions.append(result)
+            
+                    elif "from" in direction: # +17,-161 from A
+                        coordinate_part, reference_point = direction.split("from")
+                        coordinate_part = coordinate_part.strip()
+                        result = ("relative",) + tuple(map(int, coordinate_part.split(","))) + (reference_point.strip(),)
+                        parsed_directions.append(result)
+            
+                    elif "between" in direction: # between F and C
+                        reference_points = direction.removeprefix("between").split("and")
+                        result = ("between",) + tuple(map(str.strip, reference_points))
+                        parsed_directions.append(result)
+                    else:
+                        raise ValueError(f"can't be {point} does not exist")
+                return parsed_directions
+
+
+        # builds list with all points in the map
+        def __build_all_points(self):
+            for point, direction in self._point_to_text.items():
+                #print("POINT: ", point, "DIRECTION", direction)
+                self.all_points[point] = self.get_point(point)
+
+
+
+
+    showel_map = ShowelMapWithMultipleMappings(raw_coordinates)
+    #print("FINAL MAPPED: ", showel_map.all_points)
+
+
+    for key, values in showel_map.all_points.items():
+        for value in values:
+            if value[1] == "X" or value[2] == "X":
+                x_string: tuple = (key, ) + (value)
+
+
+    print(f"GOT X: {x_string}") ## ('HF', 'between', 'WQGKGN', 'X')
+
+    # HF = (WQGKGN + X) // 2
+    # X = 2 * HF - WQGKGN
+
+
+    known = {}
+
+    for point, rules in showel_map.all_points.items():
+        for rule in rules:
+            if rule[0] == "exact":
+                known[point] = (rule[1], rule[2])
+
+    while "X" not in known:
+        before_length = len(known)
+
+        for point, rules in showel_map.all_points.items():
+            for rule in rules:
+                if rule[0] == "relative":
+                    if rule[3] in known:
+                        known[point] = (known[rule[3]][0] + rule[1], known[rule[3]][1] + rule[2])
+                        print(point, ":", known[point])
+                    elif point in known:
+                        known[rule[3]] = (known[point][0] - rule[1], known[point][1] - rule[2])
+
+                if rule[0] == "between":
+                    if rule[1] in known and rule[2] in known:
+                        known[point] = ((known[rule[2]][0] + known[rule[1]][0]) // 2 , (known[rule[2]][1] + known[rule[1]][1]) // 2 )
+                    if point in known and rule[1] in known:
+                        known[rule[2]] = (known[point][0] * 2 - known[rule[1]][0], known[point][1] * 2 - known[rule[1]][1])
+                    if point in known and rule[2] in known:
+                        known[rule[1]] = (known[point][0] * 2 - known[rule[2]][0], known[point][1] * 2 - known[rule[2]][1])
+
+        after_length = len(known)
+
+        if after_length == before_length:
+            print(f"goddamit. Stuck at length: {after_length}")
+            print(f"if in knwon? HF: {'HG' in known}")
+            print(f"if in knwon? WQGKGN: {'WQGKGN' in known}")
+            break
+            
 
 
 
 
 
-#########################################
-#                 PART 2                #
-#########################################
 
+## Part B execution ##
+#timer(func=part_b, is_test=True)(inputs['b_test'])
+timer(func=part_b)(inputs['a'])
 
-@dataclass
-class ShowelMapWithDuplicates():
-    raw_coordinates: list
-    _point_to_text: dict[str, list[str]] = field(default_factory=dict)
-    all_points: dict[str, list[tuple]] = field(default_factory=dict)
-
-    def __post_init__(self):
-        self.__raw_to_semi()
-        #self.__build_all_points()
-
-    def __raw_to_semi(self):
-        for single_direction in self.raw_coordinates:
-            point, direction = single_direction.split("is")
-            self._point_to_text.setdefault(point.strip(), []).append(direction.strip())
-        print("All cords", self._point_to_text)
-
-    def get_point(self, point) -> list[tuple]:
-        results = []
-        for i in range(len(self._point_to_text[point])):
-            raw_text = self._point_to_text[point][i]
-
-            if "at" in raw_text: # at 10606,13707
-                result = ("exact",) + tuple(map(int, raw_text.removeprefix("at ").split(",")))
-                results.append(result)
-
-            if "from" in raw_text: # +17,-161 from A
-                coordinate_part, reference_point = raw_text.split("from")
-                coordinate_part = coordinate_part.strip()
-                result = ("relative",) + tuple(map(int, coordinate_part.split(","))) + (reference_point.strip(),)
-                results.append(result)
-
-            if "between" in raw_text: # between F and C
-                reference_points = raw_text.removeprefix("between").split("and")
-                result = ("between",) + tuple(map(str.strip, reference_points))
-                results.append(result)
-            else:
-                raise ValueError(f"can't be {point} does not exist")
-        return results
-
-    # builds list with all points in the map
-    def __build_all_points(self):
-        for point, _ in self._point_to_text.items():
-            self.all_points.setdefault(point, []).append(self.get_point(point))
-
-
-
-
-showel_map = ShowelMapWithDuplicates(raw_coordinates)

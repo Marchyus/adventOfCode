@@ -1,0 +1,28 @@
+{
+    "part_a": {
+        "test": {
+            "result": [
+                10185,
+                13797
+            ],
+            "time": "0.07 ms"
+        },
+        "puzzle": {
+            "result": [
+                11800,
+                11207
+            ],
+            "time": "1.416 ms"
+        }
+    },
+    "part_b": {
+        "test": {
+            "result": null,
+            "time": "0.425 ms"
+        },
+        "puzzle": {
+            "result": null,
+            "time": "11.224 ms"
+        }
+    }
+}
