@@ -1,0 +1,22 @@
+{
+    "part_a": {
+        "test": {
+            "result": null,
+            "time": "0.231 ms"
+        },
+        "puzzle": {
+            "result": null,
+            "time": "1.148 ms"
+        }
+    },
+    "part_b": {
+        "test": {
+            "result": null,
+            "time": "0.188 ms"
+        },
+        "puzzle": {
+            "result": null,
+            "time": "0.001 ms"
+        }
+    }
+}
