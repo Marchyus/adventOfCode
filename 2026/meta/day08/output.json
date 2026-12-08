@@ -12,7 +12,7 @@
     "part_b": {
         "test": {
             "result": null,
-            "time": "0.188 ms"
+            "time": "703.594 ms"
         },
         "puzzle": {
             "result": null,
